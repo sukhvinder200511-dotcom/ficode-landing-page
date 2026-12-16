@@ -48,10 +48,10 @@ export default function Tech() {
         <p className="mx-auto mt-5 max-w-2xl text-lg text-ink/70">The frameworks, cloud platforms and AI tools we use to build secure, scalable software.</p>
       </div>
 
-      <div className="mt-10 flex flex-wrap justify-center gap-3" role="group" aria-label="Technology categories">
+      <div className="mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:justify-center sm:overflow-visible sm:pb-0" role="group" aria-label="Technology categories">
         {Object.keys(groups).map((name) => (
           <button key={name} onClick={() => setActive(name)} aria-pressed={name === active}
-            className={`rounded-full border px-6 py-3 font-medium transition ${name === active ? 'border-blue/30 bg-mist text-blue' : 'border-ink/15 hover:border-blue'}`}>{name}</button>
+            className={`shrink-0 snap-start whitespace-nowrap rounded-full border px-6 py-3 font-medium transition ${name === active ? 'border-blue/30 bg-mist text-blue' : 'border-ink/15 hover:border-blue'}`}>{name}</button>
         ))}
       </div>
 
