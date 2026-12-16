@@ -23,7 +23,7 @@ export default function Services() {
   return (
     <Section id="services" className="bg-white">
       <Heading className="mx-auto text-center">From business challenges to working technology</Heading>
-      <p className="mx-auto mt-5 max-w-2xl text-center text-lg text-ink/70">Bring software, cloud and AI expertise together to improve existing operations or create new digital services.</p>
+      <p className="section-description mx-auto mt-5 max-w-2xl text-center text-ink/70">Bring software, cloud and AI expertise together to improve existing operations or create new digital services.</p>
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
         {groups.map(({ title, icon: Icon, image, path, text, links }, i) => (
           <Reveal key={title} delay={i * 0.1}>
@@ -34,7 +34,7 @@ export default function Services() {
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-xl font-bold">{title}</h3>
-                <p className="mt-2 text-sm text-ink/65">{text}</p>
+                <p className="section-description mt-2 text-ink/65">{text}</p>
                 <ul className="mt-3 divide-y divide-ink/10">
                   {links.map(([label, slug]) => (
                     <li key={label}><a href={url(slug)} target="_blank" rel="noreferrer" className="block py-3 text-sm font-medium transition hover:translate-x-1 hover:text-blue">{label}</a></li>

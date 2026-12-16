@@ -46,7 +46,7 @@ export default function Testimonials() {
           {feedback.map(([person, firm, summary]) => (
             <article key={person} className="group flex min-h-[19rem] w-[86%] shrink-0 snap-start flex-col rounded-[2rem] bg-white p-6 text-ink transition-colors duration-300 hover:bg-[#0b1440] hover:text-white sm:w-[48%] lg:w-[calc((100%-40px)/3)] lg:p-7">
               <Quote size={44} fill="none" className="mb-5 text-violet/25 transition-colors group-hover:text-violet/70" strokeWidth={3} aria-hidden="true" />
-              <blockquote className="flex-1 font-sans text-base font-bold leading-[1.35] sm:text-lg">
+              <blockquote className="section-description flex-1 font-sans font-bold">
                 “{summary}”
               </blockquote>
               <footer className="mt-6 flex items-center gap-4 border-t border-ink/10 pt-5 transition-colors group-hover:border-white/20">

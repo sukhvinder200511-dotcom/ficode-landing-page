@@ -30,11 +30,11 @@ function ProjectDetails({ project }) {
       <div className="relative flex flex-1 flex-col items-start justify-end gap-3 p-4 sm:p-6">
         <span className="rounded-full border border-white/25 bg-white/10 px-4 py-1 text-sm">{project.category}</span>
         <h3 className="text-2xl font-bold">{project.title}</h3>
-        <p className="text-sm text-white/80">{project.text}</p>
+        <p className="section-description text-white/80">{project.text}</p>
         <ul className="grid w-full gap-3 border-y border-white/15 py-3 sm:grid-cols-3">
           {project.tags.map((tag) => <li key={tag} className="flex items-center gap-2 text-sm font-medium"><CheckCircle2 size={18} className="shrink-0 text-white" aria-hidden="true" />{tag}</li>)}
         </ul>
-        <p className="w-full rounded-2xl border border-white/15 p-3 text-sm italic">{project.result}</p>
+        <p className="section-description w-full rounded-2xl border border-white/15 p-3 italic">{project.result}</p>
         <a href={project.href} target="_blank" rel="noreferrer" className="grad mt-2 flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold">Explore the Case Study<ArrowRight size={18} aria-hidden="true" /></a>
       </div>
     </div>
@@ -64,7 +64,6 @@ export default function Work() {
       <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <Heading>Our Work</Heading>
         <div className="hidden items-center gap-3 sm:flex">
-          <span className="mr-2 text-sm text-ink/60">Drag or use the arrows</span>
           {controls.map(([step, Icon, label]) => (
             <button key={label} onClick={() => move(step)} aria-label={`${label} project`} className="grid size-12 place-items-center rounded-full border border-ink/15 transition hover:bg-ink hover:text-white"><Icon size={20} /></button>
           ))}

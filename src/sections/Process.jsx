@@ -34,7 +34,7 @@ export default function Process() {
               {open ? (
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
                   <h3 className="text-3xl font-bold sm:text-5xl">{title}</h3>
-                  <p className="my-4 max-w-md text-lg text-white/85">{text}</p>
+                  <p className="section-description my-4 max-w-md text-white/85">{text}</p>
                   <ul className="flex flex-wrap gap-2">
                     {tags.map((tag) => (
                       <li key={tag} className="flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm backdrop-blur"><Check size={14} aria-hidden="true" />{tag}</li>

@@ -27,7 +27,7 @@ export default function Clients() {
         <h2 id="trusted-title" className="text-center">Recognised standards.<br />Trusted partnerships.</h2>
         <Laurel flip />
       </div>
-      <p className="mx-auto mt-4 max-w-2xl text-center text-ink/65">Our alliances, certifications and industry recognition reflect a consistent focus on secure, dependable technology delivery.</p>
+      <p className="section-description mx-auto mt-4 max-w-2xl text-center text-ink/65">Our alliances, certifications and industry recognition reflect a consistent focus on secure, dependable technology delivery.</p>
 
       <div className="marquee-viewport mx-auto mt-8 max-w-6xl" role="region" aria-label="Ficode partners and certifications" tabIndex={0}>
         <div className="marquee flex w-max">

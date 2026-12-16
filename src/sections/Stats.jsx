@@ -14,7 +14,7 @@ export default function Stats() {
       <h2 className="max-w-3xl text-2xl leading-tight sm:text-3xl lg:text-4xl">
         A proven team and a decade of experience for complex technology work.
       </h2>
-      <p className="mt-4 max-w-2xl text-base leading-7 text-ink/65">
+      <p className="section-description mt-4 max-w-2xl text-ink/65">
         Our track record, trusted partnerships and experienced team help businesses solve technology challenges with confidence.
       </p>
       <ul className="mt-8 grid grid-cols-2 gap-4 lg:mt-10 lg:grid-cols-4 lg:gap-5">
@@ -24,7 +24,7 @@ export default function Stats() {
               <span className="mx-auto grid size-14 place-items-center rounded-xl border border-blue/15 bg-blue/10 text-blue"><Icon aria-hidden="true" /></span>
               <p className="mt-5 font-sans text-3xl font-bold sm:text-4xl"><Counter to={value} /></p>
               <p className="font-medium">{label}</p>
-              <p className="mx-auto mt-4 max-w-40 text-sm text-ink/60 sm:max-w-52">{text}</p>
+              <p className="section-description mx-auto mt-4 max-w-40 text-ink/60 sm:max-w-52">{text}</p>
             </Reveal>
           </li>
         ))}

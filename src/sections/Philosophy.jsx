@@ -28,7 +28,7 @@ export default function Philosophy() {
               A better way to build technology.
             </h2>
           </div>
-          <p className="mx-auto max-w-md text-center text-sm font-medium leading-6 text-ink/70 lg:mx-0 lg:justify-self-end lg:text-left">
+          <p className="section-description mx-auto max-w-md text-center font-medium text-ink/70 lg:mx-0 lg:justify-self-end lg:text-left">
             See how a business-focused, collaborative partnership can make complex software and cloud projects easier to deliver.
           </p>
         </Reveal>
@@ -38,7 +38,7 @@ export default function Philosophy() {
             <h3 className="border-b border-ink/10 pb-5 text-xl font-bold">Common project challenges</h3>
             <ul className="divide-y divide-ink/10">
               {commonChallenges.map((challenge) => (
-                <li key={challenge} className="flex items-center gap-3 py-4 text-sm leading-5 text-ink/70 sm:text-base">
+                <li key={challenge} className="section-description flex items-center gap-3 py-4 text-ink/70">
                   <CircleX size={19} className="shrink-0 text-ink/35" aria-hidden="true" />
                   {challenge}
                 </li>
@@ -60,7 +60,7 @@ export default function Philosophy() {
                   </span>
                   <div>
                     <h4 className="font-bold">{title}</h4>
-                    <p className="mt-1 text-sm leading-5 text-white/70">{text}</p>
+                    <p className="section-description mt-1 text-white/70">{text}</p>
                   </div>
                 </li>
               ))}

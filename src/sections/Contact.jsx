@@ -49,7 +49,7 @@ export default function Contact() {
           <div className="grad absolute -bottom-24 -right-24 size-72 rounded-full opacity-60 blur-3xl" aria-hidden="true" />
           <div className="relative">
             <h2>Tell us about your project</h2>
-            <p className="mt-4 text-white/75">Share your goals and our team will get back to you within 1 business day.</p>
+            <p className="section-description mt-4 text-white/75">Share your goals and our team will get back to you within 1 business day.</p>
             <ul className="mt-10 space-y-4">
               {info.map(([Icon, label, value, href]) => (
                 <li key={label}>

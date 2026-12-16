@@ -22,13 +22,11 @@ export default function Faq() {
           <h2 className="max-w-sm">
             Frequently asked questions
           </h2>
-          <div className="relative mt-8 h-36 w-36" aria-hidden="true">
+          <div className="relative mt-8 h-24 w-36" aria-hidden="true">
             <MessageCircle size={86} strokeWidth={1.5} className="absolute left-0 top-0 text-blue" />
-            <span className="grad absolute bottom-0 right-0 grid size-[4.5rem] place-items-center rounded-full text-white shadow-lg shadow-blue/20">
-              <CircleHelp size={38} strokeWidth={1.8} />
-            </span>
+           
           </div>
-          <p className="mt-5 max-w-xs text-sm leading-6 text-ink/65">
+          <p className="section-description mt-5 max-w-xs text-ink/65">
             Find quick answers about our services, delivery process and ongoing support.
           </p>
         </div>
@@ -54,7 +52,7 @@ export default function Faq() {
                   </button>
                 </h3>
                 {isOpen && (
-                  <p id={answerId} className="max-w-3xl pb-5 pr-12 leading-6 text-ink/65">
+                  <p id={answerId} className="section-description max-w-3xl pb-5 pr-12 text-ink/65">
                     {answer}
                   </p>
                 )}

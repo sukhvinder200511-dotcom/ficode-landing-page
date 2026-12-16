@@ -11,7 +11,7 @@ export default function About() {
         </Reveal>
         <Reveal delay={0.15}>
           <Heading>A technology partner from first plan to long-term progress.</Heading>
-          <p className="my-6 text-lg text-ink/70">Ficode brings software engineering, cloud expertise and practical technical guidance together for organisations building new services or improving existing systems. Our UK-based team works alongside yours to plan, deliver and evolve solutions, supported by ISO 9001 and ISO 27001 certified practices.</p>
+          <p className="section-description my-6 text-ink/70">Ficode brings software engineering, cloud expertise and practical technical guidance together for organisations building new services or improving existing systems. Our UK-based team works alongside yours to plan, deliver and evolve solutions, supported by ISO 9001 and ISO 27001 certified practices.</p>
           <Button href="#contact">Talk to our experts</Button>
         </Reveal>
       </div>

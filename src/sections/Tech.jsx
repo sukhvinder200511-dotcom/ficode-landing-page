@@ -23,9 +23,6 @@ const groups = {
     ['OpenAI'], ['LangChain'], ['TensorFlow', 'tensorflow/tensorflow-original'], ['PyTorch', 'pytorch/pytorch-original'],
     ['Keras', 'keras/keras-original'], ['Scikit-learn', 'scikitlearn/scikitlearn-original'], ['Pandas', 'pandas/pandas-original'], ['NumPy', 'numpy/numpy-original'],
   ],
-  'Vector Databases & RAG': [
-    ['Pinecone'], ['Weaviate'], ['Qdrant'], ['ChromaDB'], ['Milvus'], ['FAISS'],
-  ],
   'Cloud & Infrastructure': [
     ['AWS', 'amazonwebservices/amazonwebservices-original-wordmark'], ['Azure', 'azure/azure-original'],
     ['Google Cloud', 'googlecloud/googlecloud-original'], ['Docker', 'docker/docker-original'], ['Kubernetes', 'kubernetes/kubernetes-original'],
@@ -45,7 +42,7 @@ export default function Tech() {
     <Section id="technology" className="bg-white">
       <div className="text-center">
         <Heading className="mx-auto">Technology Expertise</Heading>
-        <p className="mx-auto mt-5 max-w-2xl text-lg text-ink/70">We select proven tools across web, mobile, AI and cloud to create secure products that are practical to maintain and ready to grow.</p>
+        <p className="section-description mx-auto mt-5 max-w-2xl text-ink/70">We select proven tools across web, mobile, AI and cloud to create secure products that are practical to maintain and ready to grow.</p>
       </div>
 
       <div className="mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:justify-center sm:overflow-visible sm:pb-0" role="group" aria-label="Technology categories">

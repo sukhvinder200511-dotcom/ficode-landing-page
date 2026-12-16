@@ -18,7 +18,7 @@ export default function WhyUs() {
             <Icon size={i === 0 ? 48 : 30} className="relative" aria-hidden="true" />
             <div className="relative">
               <h3 className={`font-bold ${i === 0 ? 'text-3xl' : 'text-xl'}`}>{title}</h3>
-              <p className="mt-2 text-white/90">{text}</p>
+              <p className="section-description mt-2 text-white/90">{text}</p>
             </div>
           </Reveal>
         ))}
