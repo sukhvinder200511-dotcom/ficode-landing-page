@@ -9,6 +9,7 @@ h1, h2, h3 { font-family: var(--font-sans); letter-spacing: -0.02em; }
 h2 { font-size: 2.2em; font-weight: 700; line-height: 1.15; }
 @media (min-width: 640px) { h2 { font-size: 3.25rem; } }
 .section-description { font-size: 1rem; line-height: 1.6; }
+@media (min-width: 1024px) { .industry-scroll-track { height: var(--industry-scroll-height); } }
 :focus-visible { outline: 3px solid var(--color-violet); outline-offset: 3px; }
 .grad { background-image: linear-gradient(115deg, var(--color-blue), var(--color-violet)); }
 .marquee { animation: slide 35s linear infinite; }

@@ -23,12 +23,14 @@ export default function Industries() {
   // 0 when the pinned area starts, 1 when the last industry is done
   const { scrollYProgress } = useScroll({ target: track, offset: ['start start', 'end end'] })
   useMotionValueEvent(scrollYProgress, 'change', (p) => {
+    if (!window.matchMedia('(min-width: 1024px)').matches) return
     setActive(Math.min(n - 1, Math.max(0, Math.floor(p * n))))
   })
 
   // Clicking or arrow keys scroll the page to that industry's step
   const goTo = (i) => {
     setActive(i)
+    if (!window.matchMedia('(min-width: 1024px)').matches) return
     const el = track.current
     if (!el) return
     const top = el.getBoundingClientRect().top + window.scrollY
@@ -56,9 +58,9 @@ export default function Industries() {
         environment it needs to serve.
       </p>
 
-      {/* Tall track: the explorer stays pinned while this scrolls past */}
-      <div ref={track} style={{ height: `${100 + n * STEP_VH}vh` }}>
-        <div className="sticky top-0 flex h-screen items-center pb-6 pt-24">
+      {/* Tall desktop track: the explorer stays pinned while this scrolls past */}
+      <div ref={track} className="industry-scroll-track mt-4 lg:mt-0" style={{ '--industry-scroll-height': `${100 + n * STEP_VH}vh` }}>
+        <div className="flex h-auto items-start pt-0 lg:sticky lg:top-0 lg:h-screen lg:items-center lg:pb-6 lg:pt-24">
           <div className="grid w-full gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
             {/* Industry selector: chips on mobile, large type list on desktop */}
             <div

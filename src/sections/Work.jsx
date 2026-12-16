@@ -71,9 +71,9 @@ export default function Work() {
       </div>
 
       <div className="mt-8 sm:mt-10">
-        <div ref={mobileTrack} onScroll={syncMobileActive} className="flex snap-x snap-mandatory overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:hidden" role="region" aria-label="Our Work projects">
+        <div ref={mobileTrack} onScroll={syncMobileActive} className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:hidden" role="region" aria-label="Our Work projects">
           {work.map((project, index) => (
-            <article key={project.title} className="w-full shrink-0 snap-start overflow-hidden rounded-[2rem] bg-ink text-white shadow-xl shadow-ink/20" role="group" aria-label={`${index + 1} of ${work.length}: ${project.title}`}>
+            <article key={project.title} className="w-[calc(100%-1rem)] shrink-0 snap-start overflow-hidden rounded-[2rem] bg-ink text-white shadow-xl shadow-ink/20" role="group" aria-label={`${index + 1} of ${work.length}: ${project.title}`}>
               <ProjectDetails project={project} />
             </article>
           ))}
