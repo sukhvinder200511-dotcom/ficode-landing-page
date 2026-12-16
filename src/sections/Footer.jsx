@@ -12,7 +12,7 @@ export default function Footer() {
     <footer className="bg-ink px-5 py-16 pb-4 text-white/75">
       <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <img src={logoWhite} alt="Ficode" width="500" height="96" loading="lazy" className="h-8" />
+<img src={logoWhite} alt="Ficode" className="block h-8" style={{ width: 167, marginRight: 'auto' }} />
           <p className="section-description mt-4">A UK technology partner for custom software, cloud modernisation and applied AI.</p>
           <div className="mt-5 flex gap-4">{social.map(([Icon, label, href]) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="hover:text-white"><Icon size={20} /></a>)}</div>
         </div>
@@ -36,15 +36,9 @@ export default function Footer() {
           </div>
         </address>
       </div>
-      <div className="mx-auto mt-12 flex max-w-6xl flex-col gap-2 border-t border-white/15 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
-        <p>© {new Date().getFullYear()} Ficode Technologies Limited. Registered number 8762917.</p>
-        <p>
-          Designed by{' '}
-          <a href="https://sukhvinder-portfolio-eosin.vercel.app/" target="\_blank" rel="noreferrer" className="font-medium text-white hover:text-blue">
-            Sukhvinder Singh
-          </a>
-        </p>
-      </div>
+<div className="mx-auto mt-12 flex max-w-6xl flex-col items-center justify-center gap-2 border-t border-white/15 pt-6 text-center text-sm">
+  <p>© {new Date().getFullYear()} Ficode Technologies Limited. Registered number 8762917.</p>
+</div>
     </footer>
   )
 }
