@@ -3,14 +3,11 @@ import { ArrowLeft, ArrowRight, Quote } from 'lucide-react'
 import { Section, Heading } from '../components/ui'
 import { feedback } from '../data/content'
 
-const initials = (name) => name.split(' ').map((part) => part[0]).join('')
-const clientLogos = {
-  Orelia: 'https://www.ficode.com/wp-content/uploads/2023/09/orelia-logo.webp',
-  'Econowise Group': 'https://www.ficode.com/wp-content/uploads/2026/11/econowise.webp',
-}
-const personPhotos = {
-  'Mark Coulson': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=96&h=96&q=80',
-  'Chris Lunn': 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=96&h=96&q=80',
+const placeholderAvatars = {
+  'Claire White': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80',
+  'Dave Lapsley': 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&h=120&q=80',
+  'Mark Coulson': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80',
+  'Chris Lunn': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80',
 }
 
 export default function Testimonials() {
@@ -53,19 +50,7 @@ export default function Testimonials() {
                 “{summary}”
               </blockquote>
               <footer className="mt-6 flex items-center gap-4 border-t border-ink/10 pt-5 transition-colors group-hover:border-white/20">
-                {clientLogos[firm] ? (
-                  <span className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-white p-1.5 ring-1 ring-ink/10">
-                    <img src={clientLogos[firm]} alt={`${firm} logo`} loading="lazy" className="max-h-full max-w-full object-contain" />
-                  </span>
-                ) : personPhotos[person] ? (
-                  <span className="size-12 shrink-0 overflow-hidden rounded-full ring-1 ring-ink/10">
-                    <img src={personPhotos[person]} alt="" aria-hidden="true" loading="lazy" className="size-full object-cover" />
-                  </span>
-                ) : (
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full grad text-sm font-bold text-white" aria-hidden="true">
-                    {initials(person)}
-                  </span>
-                )}
+                <img src={placeholderAvatars[person]} alt="" loading="lazy" className="size-12 shrink-0 rounded-full object-cover" />
                 <div>
                   <cite className="block font-bold not-italic">{person}</cite>
                   <p className="mt-1 text-sm text-ink/60 transition-colors group-hover:text-white/70">{firm}</p>
