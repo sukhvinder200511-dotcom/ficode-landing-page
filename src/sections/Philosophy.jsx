@@ -46,6 +46,10 @@ export default function Philosophy() {
             </ul>
           </div>
 
+          <span className="relative z-10 mx-auto -my-6 grid size-12 justify-self-center place-items-center rounded-full border-4 border-white bg-white text-xs font-extrabold text-ink shadow-lg lg:absolute lg:left-1/2 lg:top-1/2 lg:mx-0 lg:my-0 lg:-translate-x-1/2 lg:-translate-y-1/2">
+            VS
+          </span>
+
           <div className="relative w-full max-w-2xl justify-self-center rounded-[2rem] bg-ink p-6 text-white shadow-xl shadow-ink/15 sm:p-8 lg:py-9">
             <h3 className="border-b border-white/15 pb-5 text-xl font-bold">The Ficode approach</h3>
             <ul className="divide-y divide-white/15">
@@ -62,9 +66,6 @@ export default function Philosophy() {
               ))}
             </ul>
           </div>
-          <span className="relative z-10 mx-auto -my-6 grid size-12 justify-self-center place-items-center rounded-full border-4 border-white bg-white text-xs font-extrabold text-ink shadow-lg lg:absolute lg:left-1/2 lg:top-1/2 lg:mx-0 lg:my-0 lg:-translate-x-1/2 lg:-translate-y-1/2">
-            VS
-          </span>
         </Reveal>
       </div>
     </section>

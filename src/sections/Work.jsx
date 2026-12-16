@@ -25,6 +25,7 @@ const heights = ['lg:h-[66%]', 'lg:h-[72%]', 'lg:h-[78%]', 'lg:h-[85%]', 'lg:h-[
 export default function Work() {
   const [active, setActive] = useState(0)
   const move = (step) => setActive((i) => (i + step + work.length) % work.length)
+  const controls = [[-1, ArrowLeft, 'Previous'], [1, ArrowRight, 'Next']]
   // Waiting cards first (the next one sits closest to the open card), open card last
   const ordered = work.map((_, k) => (active + work.length - 1 - k) % work.length)
 
@@ -32,53 +33,60 @@ export default function Work() {
     <Section id="work" className="bg-mist">
       <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <Heading>Our Work</Heading>
-        <div className="flex items-center gap-3">
+        <div className="hidden items-center gap-3 sm:flex">
           <span className="mr-2 text-sm text-ink/60">Drag or use the arrows</span>
-          {[[-1, ArrowLeft, 'Previous'], [1, ArrowRight, 'Next']].map(([step, Icon, label]) => (
+          {controls.map(([step, Icon, label]) => (
             <button key={label} onClick={() => move(step)} aria-label={`${label} project`} className="grid size-12 place-items-center rounded-full border border-ink/15 transition hover:bg-ink hover:text-white"><Icon size={20} /></button>
           ))}
         </div>
       </div>
 
-      <motion.div drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.15}
-        onDragEnd={(_, { offset }) => Math.abs(offset.x) > 60 && move(offset.x < 0 ? 1 : -1)}
-        className="mx-auto mt-10 flex max-w-6xl cursor-grab items-center active:cursor-grabbing lg:h-[27rem]">
-        {ordered.map((index, position) => {
-          const p = work[index]
-          const open = index === active
-          return (
-            <motion.article key={p.title} layout transition={{ duration: 0.45 }} style={{ borderRadius: 32 }}
-              className={`relative overflow-hidden bg-ink text-white shadow-xl shadow-ink/20 ${open ? 'min-w-0 flex-1 lg:h-full' : `-mr-14 hidden w-40 shrink-0 lg:block ${heights[position]}`}`}>
-              {open ? (
-                <div className="relative flex h-full min-h-[26rem] flex-col">
-                  <img src={p.image} alt={`${p.category} illustration`} draggable="false" className="absolute inset-0 h-full w-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/20" />
-                  <div className="relative flex flex-1 flex-col items-start justify-end gap-3 p-5 sm:p-6">
-                    <span className="rounded-full border border-white/25 bg-white/10 px-4 py-1 text-sm">{p.category}</span>
-                    <h3 className="text-2xl font-bold">{p.title}</h3>
-                    <p className="text-sm text-white/80">{p.text}</p>
-                    <ul className="grid w-full gap-3 border-y border-white/15 py-3 sm:grid-cols-3">
-                      {p.tags.map((t) => <li key={t} className="flex items-center gap-2 text-sm font-medium"><CheckCircle2 size={18} className="shrink-0 text-white" aria-hidden="true" />{t}</li>)}
-                    </ul>
-                    <p className="w-full rounded-2xl border border-white/15 p-3 text-sm italic">{p.result}</p>
-                    <a href={p.href} target="_blank" rel="noreferrer" className="grad mt-2 flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold">Explore the Case Study<ArrowRight size={18} aria-hidden="true" /></a>
+      <div className="mt-8 grid grid-cols-[2.75rem_minmax(0,1fr)] items-center gap-3 sm:mt-10 sm:block">
+        <div className="flex flex-col gap-3 sm:hidden" role="group" aria-label="Project carousel controls">
+          {controls.map(([step, Icon, label]) => (
+            <button key={label} onClick={() => move(step)} aria-label={`${label} project`} className="grid size-11 place-items-center rounded-full border border-ink/15 bg-white transition hover:bg-ink hover:text-white"><Icon size={20} /></button>
+          ))}
+        </div>
+        <motion.div drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.15}
+          onDragEnd={(_, { offset }) => Math.abs(offset.x) > 60 && move(offset.x < 0 ? 1 : -1)}
+          className="mx-auto flex min-w-0 max-w-6xl cursor-grab items-center active:cursor-grabbing lg:h-[27rem]">
+          {ordered.map((index, position) => {
+            const p = work[index]
+            const open = index === active
+            return (
+              <motion.article key={p.title} layout transition={{ duration: 0.45 }} style={{ borderRadius: 32 }}
+                className={`relative overflow-hidden bg-ink text-white shadow-xl shadow-ink/20 ${open ? 'min-w-0 flex-1 lg:h-full' : `-mr-14 hidden w-40 shrink-0 lg:block ${heights[position]}`}`}>
+                {open ? (
+                  <div className="relative flex h-full min-h-[26rem] flex-col">
+                    <img src={p.image} alt={`${p.category} illustration`} draggable="false" className="absolute inset-0 h-full w-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/20" />
+                    <div className="relative flex flex-1 flex-col items-start justify-end gap-3 p-5 sm:p-6">
+                      <span className="rounded-full border border-white/25 bg-white/10 px-4 py-1 text-sm">{p.category}</span>
+                      <h3 className="text-2xl font-bold">{p.title}</h3>
+                      <p className="text-sm text-white/80">{p.text}</p>
+                      <ul className="grid w-full gap-3 border-y border-white/15 py-3 sm:grid-cols-3">
+                        {p.tags.map((t) => <li key={t} className="flex items-center gap-2 text-sm font-medium"><CheckCircle2 size={18} className="shrink-0 text-white" aria-hidden="true" />{t}</li>)}
+                      </ul>
+                      <p className="w-full rounded-2xl border border-white/15 p-3 text-sm italic">{p.result}</p>
+                      <a href={p.href} target="_blank" rel="noreferrer" className="grad mt-2 flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold">Explore the Case Study<ArrowRight size={18} aria-hidden="true" /></a>
+                    </div>
                   </div>
-                </div>
-              ) : (
-                <button onClick={() => setActive(index)} aria-label={`Open ${p.title}`} className="absolute inset-0 text-left">
-                  <img src={p.image} alt="" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
-                  <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
-                  <span className="grad absolute left-3 top-4 grid size-11 place-items-center rounded-xl font-bold">{p.badge}</span>
-                  <span className="absolute bottom-5 left-3 block max-w-24">
-                    <span className="block text-xs text-white/75">{p.category}</span>
-                    <span className="mt-1 block font-sans text-sm font-bold leading-tight">{p.title}</span>
-                  </span>
-                </button>
-              )}
-            </motion.article>
-          )
-        })}
-      </motion.div>
+                ) : (
+                  <button onClick={() => setActive(index)} aria-label={`Open ${p.title}`} className="absolute inset-0 text-left">
+                    <img src={p.image} alt="" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
+                    <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+                    <span className="grad absolute left-3 top-4 grid size-11 place-items-center rounded-xl font-bold">{p.badge}</span>
+                    <span className="absolute bottom-5 left-3 block max-w-24">
+                      <span className="block text-xs text-white/75">{p.category}</span>
+                      <span className="mt-1 block font-sans text-sm font-bold leading-tight">{p.title}</span>
+                    </span>
+                  </button>
+                )}
+              </motion.article>
+            )
+          })}
+        </motion.div>
+      </div>
     </Section>
   )
 }

@@ -43,12 +43,12 @@ export default function Testimonials() {
         </button>
         <div ref={track} className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-14">
           {feedback.map(([person, firm, summary]) => (
-            <article key={person} className="flex min-h-[19rem] w-[86%] shrink-0 snap-start flex-col rounded-[2rem] bg-white p-6 text-ink sm:w-[48%] lg:w-[calc((100%-40px)/3)] lg:p-7">
-              <Quote size={44} fill="none" className="mb-5 text-violet/25" strokeWidth={3} aria-hidden="true" />
+            <article key={person} className="group flex min-h-[19rem] w-[86%] shrink-0 snap-start flex-col rounded-[2rem] bg-white p-6 text-ink transition-colors duration-300 hover:bg-[#0b1440] hover:text-white sm:w-[48%] lg:w-[calc((100%-40px)/3)] lg:p-7">
+              <Quote size={44} fill="none" className="mb-5 text-violet/25 transition-colors group-hover:text-violet/70" strokeWidth={3} aria-hidden="true" />
               <blockquote className="flex-1 font-sans text-base font-bold leading-[1.35] sm:text-lg">
                 “{summary}”
               </blockquote>
-              <footer className="mt-6 flex items-center gap-4 border-t border-ink/10 pt-5">
+              <footer className="mt-6 flex items-center gap-4 border-t border-ink/10 pt-5 transition-colors group-hover:border-white/20">
                 {clientLogos[firm] ? (
                   <span className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-white p-1.5 ring-1 ring-ink/10">
                     <img src={clientLogos[firm]} alt={`${firm} logo`} loading="lazy" className="max-h-full max-w-full object-contain" />
@@ -60,7 +60,7 @@ export default function Testimonials() {
                 )}
                 <div>
                   <cite className="block font-bold not-italic">{person}</cite>
-                  <p className="mt-1 text-sm text-ink/60">{firm}</p>
+                  <p className="mt-1 text-sm text-ink/60 transition-colors group-hover:text-white/70">{firm}</p>
                 </div>
               </footer>
             </article>

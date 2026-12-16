@@ -14,14 +14,14 @@ export default function Stats() {
       <h2>
         A decade of experience, a skilled technology team and a commitment to building solutions that create lasting value.
       </h2>
-      <ul className="mt-10 grid gap-y-8 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:divide-x lg:divide-ink/10">
+      <ul className="mt-10 grid grid-cols-2 gap-y-8 lg:mt-12 lg:grid-cols-4 lg:divide-x lg:divide-ink/10">
         {items.map(([Icon, value, label, text], i) => (
-          <li key={label} className="px-6 text-center">
+          <li key={label} className="px-2 text-center sm:px-6">
             <Reveal delay={i * 0.1}>
               <span className="mx-auto grid size-14 place-items-center rounded-xl border border-blue/15 bg-blue/10 text-blue"><Icon aria-hidden="true" /></span>
-              <p className="mt-5 font-sans text-4xl font-medium"><Counter to={value} /></p>
+              <p className="mt-5 font-sans text-3xl font-medium sm:text-4xl"><Counter to={value} /></p>
               <p className="font-medium">{label}</p>
-              <p className="mx-auto mt-4 max-w-52 text-sm text-ink/60">{text}</p>
+              <p className="mx-auto mt-4 max-w-40 text-sm text-ink/60 sm:max-w-52">{text}</p>
             </Reveal>
           </li>
         ))}
