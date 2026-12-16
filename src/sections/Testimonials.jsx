@@ -26,7 +26,7 @@ export default function Testimonials() {
   }
 
   return (
-    <Section id="testimonials" className="bg-white">
+    <Section id="testimonials" className="bg-[#f3f5ff]">
       <Heading className="mx-auto text-center">What clients value in a technology partner</Heading>
 
       <div className="relative mt-8">

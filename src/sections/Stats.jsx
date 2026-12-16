@@ -24,7 +24,7 @@ export default function Stats() {
               <span className="mx-auto grid size-14 place-items-center rounded-xl border border-blue/15 bg-blue/10 text-blue"><Icon aria-hidden="true" /></span>
               <p className="mt-5 font-sans text-3xl font-bold sm:text-4xl"><Counter to={value} /></p>
               <p className="font-medium">{label}</p>
-              <p className="section-description mx-auto mt-4 max-w-40 text-ink/60 sm:max-w-52">{text}</p>
+              <p className="section-description mx-auto mt-4 max-w-full text-ink/60 sm:max-w-52">{text}</p>
             </Reveal>
           </li>
         ))}
