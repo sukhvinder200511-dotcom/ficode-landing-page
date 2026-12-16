@@ -17,7 +17,7 @@ export default function Stats() {
       <p className="section-description mt-4 max-w-2xl text-ink/65">
         Our track record, trusted partnerships and experienced team help businesses solve technology challenges with confidence.
       </p>
-      <ul className="mt-8 grid grid-cols-2 gap-4 lg:mt-10 lg:grid-cols-4 lg:gap-5">
+      <ul className="mt-8 grid grid-cols-1 gap-4 lg:mt-10 lg:grid-cols-4 lg:gap-5">
         {items.map(([Icon, value, label, text], i) => (
           <li key={label} className="rounded-2xl border border-ink/5 bg-white p-4 text-center shadow-sm sm:p-6">
             <Reveal delay={i * 0.1}>

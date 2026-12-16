@@ -42,7 +42,7 @@ export default function Contact() {
 
   return (
     <Section id="contact" className="bg-white">
-      <div className="grid overflow-hidden rounded-[2.5rem] bg-white shadow-2xl shadow-ink/10 lg:grid-cols-[1fr_1.35fr]">
+      <div className="grid overflow-hidden rounded-[2.5rem] bg-[#f3f5ff] shadow-2xl shadow-ink/10 lg:grid-cols-[1fr_1.35fr]">
         <div className="relative overflow-hidden bg-ink p-8 text-white sm:p-12">
           <img src={photo} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-ink/90 via-ink/80 to-ink/90" />

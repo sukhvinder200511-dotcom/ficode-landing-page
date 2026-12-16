@@ -38,7 +38,12 @@ export default function Footer() {
       </div>
       <div className="mx-auto mt-12 flex max-w-6xl flex-col gap-2 border-t border-white/15 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} Ficode Technologies Limited. Registered number 8762917.</p>
-      
+        <p>
+          Designed by{' '}
+          <a href="https://sukhvinder-portfolio-eosin.vercel.app/" target="\_blank" rel="noreferrer" className="font-medium text-white hover:text-blue">
+            Sukhvinder Singh
+          </a>
+        </p>
       </div>
     </footer>
   )
