@@ -3,7 +3,15 @@ import { Check, Plus } from 'lucide-react'
 import { Section, Heading } from '../components/ui'
 import { steps } from '../data/content'
 
-const img = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1000&q=75`
+const imagePaths = {
+  '1552664730-d307ca884978': '/images/photos/process-discovery.webp',
+  '1581291518857-4e27b48ff24e': '/images/photos/process-design.webp',
+  '1498050108023-c5249f4df085': '/images/photos/software-development.webp',
+  '1522071820081-009f0129c71c': '/images/photos/teamwork.webp',
+  '1519389950473-47ba0277781c': '/images/photos/digital-transformation.webp',
+}
+
+const img = (id) => imagePaths[id]
 // Same order as `steps` in data/content.js
 const details = [
   [img('1552664730-d307ca884978'), ['Workshops', 'Objectives', 'Roadmap']],
@@ -27,7 +35,7 @@ export default function Process() {
           return (
             <li key={title} onMouseEnter={() => setActive(i)}
               className={`relative min-w-0 overflow-hidden rounded-[2rem] bg-blue/20 transition-all duration-500 ease-out motion-reduce:transition-none lg:basis-0 ${open ? 'min-h-[30rem] lg:grow-[6]' : 'min-h-24 lg:grow'}`}>
-              <img src={image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              <img src={image} alt="" width="1800" height="1200" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
               <div className={`absolute inset-0 bg-gradient-to-t from-ink via-ink/60 ${open ? 'to-transparent' : 'to-ink/50'}`} />
               <span className={`absolute left-5 top-5 grid size-14 place-items-center rounded-full font-sans text-xl font-bold lg:left-1/2 lg:size-16 ${open ? 'grad lg:left-7 lg:top-7' : 'bg-white/15 backdrop-blur lg:-translate-x-1/2 lg:top-7'}`}>{number}</span>
 
@@ -43,8 +51,8 @@ export default function Process() {
                 </div>
               ) : (
                 <button onClick={() => setActive(i)} onFocus={() => setActive(i)} aria-label={`Show step ${number}: ${title}`}
-                  className="absolute inset-0 flex items-center justify-between gap-4 pl-24 pr-5 text-left lg:flex-col lg:justify-end lg:gap-6 lg:px-0 lg:pb-8">
-                  <span className="font-sans text-xl font-bold lg:rotate-180 lg:whitespace-nowrap lg:text-3xl lg:[writing-mode:vertical-rl]">{title}</span>
+                  className="absolute inset-0 flex items-center justify-between gap-4 bg-ink/40 pl-24 pr-5 text-left lg:flex-col lg:justify-end lg:gap-5 lg:px-0 lg:pb-8 lg:pt-28">
+                  <span className="font-sans text-lg font-semibold lg:rotate-180 lg:whitespace-nowrap lg:text-xl lg:tracking-wide lg:[writing-mode:vertical-rl]">{title}</span>
                   <span className="grid size-11 shrink-0 place-items-center rounded-full border border-white/40"><Plus size={20} aria-hidden="true" /></span>
                 </button>
               )}

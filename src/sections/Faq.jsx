@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { CircleHelp, MessageCircle, Minus, Plus } from 'lucide-react'
-import { Section } from '../components/ui'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowRight, MessageCircle, Plus } from 'lucide-react'
+import { Heading, Section } from '../components/ui'
 
 const questions = [
   ['What services does Ficode provide?', 'Ficode delivers bespoke software, web and mobile applications, AI solutions, cloud modernisation, API integration and digital transformation support.'],
@@ -16,46 +17,47 @@ export default function Faq() {
   const [active, setActive] = useState(0)
 
   return (
-    <Section id="faq" className="bg-white">
-      <div className="grid gap-10 lg:grid-cols-[0.75fr_1.65fr] lg:gap-16">
-        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-          <h2 className="max-w-sm">
-            Frequently asked questions
-          </h2>
-          <div className="relative mt-8 h-24 w-36" aria-hidden="true">
-            <MessageCircle size={86} strokeWidth={1.5} className="absolute left-0 top-0 text-blue" />
-           
+    <Section id="faq" className="bg-mist">
+      <div className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.4fr] lg:gap-12">
+        <div className="relative overflow-hidden rounded-[2rem] bg-ink p-8 text-white sm:p-10 lg:sticky lg:top-24">
+          <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=75" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-ink/90 via-ink/80 to-ink/90" />
+          <div className="grad absolute -right-20 -top-20 size-64 rounded-full opacity-60 blur-3xl" aria-hidden="true" />
+          <div className="relative">
+            <span className="grad grid size-14 place-items-center rounded-2xl"><MessageCircle aria-hidden="true" /></span>
+            <Heading className="mt-8">Frequently asked questions</Heading>
+            <p className="section-description mt-5 text-white/75">
+              Find quick answers about our services, delivery process and ongoing support.
+            </p>
+            <a href="#contact" className="button-sweep button-sweep--light mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-ink transition hover:-translate-y-0.5">
+              Contact Us<ArrowRight size={18} aria-hidden="true" />
+            </a>
           </div>
-          <p className="section-description mt-5 max-w-xs text-ink/65">
-            Find quick answers about our services, delivery process and ongoing support.
-          </p>
         </div>
 
-        <div className="divide-y divide-ink/15 border-y border-ink/15">
+        <div className="space-y-3">
           {questions.map(([question, answer], i) => {
             const isOpen = i === active
             const answerId = `faq-answer-${i}`
             return (
-              <div key={question} className="py-1">
+              <div key={question} className={`rounded-2xl border bg-white transition ${isOpen ? 'border-blue/40 shadow-xl shadow-blue/10' : 'border-ink/10 hover:border-blue/30'}`}>
                 <h3>
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={answerId}
-                    onClick={() => setActive(isOpen ? -1 : i)}
-                    className="flex w-full items-center justify-between gap-5 py-4 text-left font-semibold transition hover:text-blue sm:py-5"
-                  >
-                    <span>{question}</span>
-                    <span className={`grid size-9 shrink-0 place-items-center rounded-full border transition-colors ${isOpen ? 'border-ink bg-ink text-white' : 'border-ink/25 text-ink'}`}>
-                      {isOpen ? <Minus size={18} /> : <Plus size={18} />}
+                  <button type="button" aria-expanded={isOpen} aria-controls={answerId} onClick={() => setActive(isOpen ? -1 : i)}
+                    className="button-no-sweep flex w-full items-center gap-4 p-4 text-left font-semibold sm:p-5">
+                    <span className={`grid size-10 shrink-0 place-items-center rounded-xl text-sm ${isOpen ? 'grad text-white' : 'bg-mist text-blue'}`} aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
                     </span>
+                    <span className="flex-1">{question}</span>
+                    <Plus size={20} aria-hidden="true" className={`shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-45 text-blue' : ''}`} />
                   </button>
                 </h3>
-                {isOpen && (
-                  <p id={answerId} className="section-description max-w-3xl pb-5 pr-12 text-ink/65">
-                    {answer}
-                  </p>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div id={answerId} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+                      <p className="section-description px-5 pb-5 text-ink/65 sm:pl-[4.75rem]">{answer}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             )
           })}

@@ -1,7 +1,13 @@
 import { ArrowRight, Bot, Code2, CloudCog, RefreshCw } from 'lucide-react'
 import { Section, Heading, Reveal } from '../components/ui'
 
-const img = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=700&q=75`
+const imagePaths = {
+  '1485827404703-89b55fcc595e': '/images/photos/ai-automation.webp',
+  '1498050108023-c5249f4df085': '/images/photos/software-development.webp',
+  '1451187580459-43490279c0fa': '/images/photos/cloud-infrastructure.webp',
+  '1519389950473-47ba0277781c': '/images/photos/digital-transformation.webp',
+}
+const img = (id) => imagePaths[id]
 const url = (path) => `https://www.ficode.com/${path}`
 
 const groups = [
@@ -29,7 +35,7 @@ export default function Services() {
           <Reveal key={title} delay={i * 0.1}>
             <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink/5 bg-white shadow-lg shadow-ink/5 transition hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue/15">
               <div className="relative h-48 overflow-hidden bg-ink">
-                <img src={image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                <img src={image} alt="" width="700" height="400" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                 <span className="absolute bottom-3 left-4 grid size-11 place-items-center rounded-xl bg-white text-blue shadow"><Icon size={22} aria-hidden="true" /></span>
               </div>
               <div className="flex flex-1 flex-col p-5">

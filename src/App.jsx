@@ -47,7 +47,7 @@ export default function App() {
         <a
           href="tel:+448001026528"
           aria-label="Call Ficode"
-          className="grad fixed bottom-5 right-5 z-50 grid size-14 place-items-center rounded-full text-white shadow-xl shadow-ink/30 transition hover:-translate-y-1"
+          className="button-sweep button-sweep--primary grad fixed bottom-5 right-5 z-50 grid size-14 place-items-center rounded-full text-white shadow-xl shadow-ink/30 transition hover:-translate-y-1"
         >
           <Phone size={24} aria-hidden="true" />
         </a>

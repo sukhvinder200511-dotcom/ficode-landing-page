@@ -1,5 +1,5 @@
-import { Check, CircleX } from 'lucide-react'
-import { Reveal } from '../components/ui'
+import { ArrowRight, Check, CircleX } from 'lucide-react'
+import { Heading, Reveal } from '../components/ui'
 
 const commonChallenges = [
   'Technology decisions disconnected from business goals',
@@ -23,10 +23,9 @@ export default function Philosophy() {
       <div className="mx-auto max-w-6xl">
         <Reveal className="mb-10 grid items-end gap-6 lg:grid-cols-2">
           <div className="text-center lg:text-left">
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-blue">Why partner with Ficode</p>
-            <h2 className="mx-auto max-w-xl lg:mx-0">
+            <Heading className="mx-auto max-w-xl lg:mx-0">
               A better way to build technology.
-            </h2>
+            </Heading>
           </div>
           <p className="section-description mx-auto max-w-md text-center font-medium text-ink/70 lg:mx-0 lg:justify-self-end lg:text-left">
             See how a business-focused, collaborative partnership can make complex software and cloud projects easier to deliver.
@@ -66,6 +65,13 @@ export default function Philosophy() {
               ))}
             </ul>
           </div>
+        </Reveal>
+
+        <Reveal delay={0.2} className="mt-8 flex justify-center">
+          <a href="#contact" className="button-sweep button-sweep--primary grad group inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold text-white shadow-lg shadow-blue/20 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue/30">
+            Discuss your project
+            <ArrowRight size={18} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
         </Reveal>
       </div>
     </section>

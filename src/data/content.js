@@ -1,18 +1,17 @@
 import { Bot, Code2, RefreshCw, Database, Plug, CloudCog, Users, Layers, Heart, ShieldCheck, Repeat, LifeBuoy, HeartPulse, Landmark, GraduationCap, Building2, ShoppingBag, Zap } from 'lucide-react'
 
-const up = 'https://www.ficode.com/wp-content/uploads/'
-export const logo = up + '2025/08/ficodeNewlogo.webp'
-export const logoWhite = up + '2026/10/Ficode-logo-white.svg'
-export const teamPhoto = up + '2025/08/7eb4aeddda19fbe16df0ce8df7bb66824300bfd8-scaled-1.jpg'
+export const logo = '/images/logos/ficode-color.webp'
+export const logoWhite = '/images/logos/ficode-white.svg'
+export const teamPhoto = '/images/photos/about-team.webp'
 
 export const nav = [['Home', 'home'], ['About Us', 'about'], ['Services', 'services'], ['Industries', 'industries'], ['Our Work', 'work'], ['FAQs', 'faq'], ['Contact Us', 'contact']]
 export const stats = [[1000, 'Projects Delivered'], [200, 'Trusted Customers'], [140, 'Technology Professionals'], [10, 'Years of Experience']]
 
 export const clients = [
-  ['British Gas', '2026/11/British-gas.webp'], ['KONE', '2026/11/kone.webp'], ['Spirent', '2026/11/spirent-logo.webp'],
-  ['Opera', '2025/03/opera-logo.png'], ['Aptara', '2025/03/aptara-logo.png'], ['mmob', '2025/03/mmob-logo.png'],
-  ['Econowise', '2026/11/econowise.webp'], ['Raise Health', '2026/11/raise-health.webp'], ['YourGP', '2025/03/yourgp-logo.png'],
-].map(([name, path]) => ({ name, src: up + path }))
+  ['British Gas', '/images/logos/british-gas.webp'], ['KONE', '/images/logos/kone.webp'], ['Spirent', '/images/logos/spirent.webp'],
+  ['Opera', '/images/logos/opera.webp'], ['Aptara', '/images/logos/aptara.webp'], ['mmob', '/images/logos/mmob.webp'],
+  ['Econowise', '/images/logos/econowise.webp'], ['Raise Health', '/images/logos/raise-health.webp'], ['YourGP', '/images/logos/yourgp.webp'],
+].map(([name, src]) => ({ name, src }))
 
 export const services = [
   [Bot, 'AI & Automation', 'Apply AI and automation to reduce manual steps and improve day-to-day decisions.', 'ai-development'],
@@ -37,7 +36,12 @@ export const tech = {
   Cloud: ['AWS', 'Azure', 'Google Cloud'], Database: ['PostgreSQL', 'MongoDB', 'MySQL'], AI: ['OpenAI', 'LangChain', 'Machine Learning'],
 }
 
-const img = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=75`
+const projectImages = {
+  '1576091160399-112ba8d25d1d': '/images/photos/clinical-imaging.webp',
+  '1460925895917-afdab827c52f': '/images/photos/revenue-platform.webp',
+  '1677442136019-21780efad99a': '/images/photos/ai-automation.webp',
+}
+const img = (id) => projectImages[id]
 export const projects = [
   ['Healthcare Technology', 'Connected imaging, surgical measurement and reporting in one clinical workflow.', img('1576091160399-112ba8d25d1d'), 'connecting-dicom-imaging-surgical-measurement-and-reporting-in-one-clinical-workflow'],
   ['Digital Platforms', 'Billing, projects and payments brought into one view of revenue.', img('1460925895917-afdab827c52f'), 'from-fragmented-billing-administration-to-connected-revenue-control-2'],

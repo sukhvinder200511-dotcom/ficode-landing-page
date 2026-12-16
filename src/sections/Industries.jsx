@@ -81,7 +81,7 @@ export default function Industries() {
                     aria-controls="industry-panel"
                     tabIndex={on ? 0 : -1}
                     onClick={() => goTo(i)}
-                    className={`relative flex shrink-0 items-center gap-3 rounded-2xl border px-4 py-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet lg:px-5 lg:py-3 ${
+                    className={`button-no-sweep relative flex shrink-0 items-center gap-3 rounded-2xl border px-4 py-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet lg:px-5 lg:py-3 ${
                       on ? 'border-transparent text-ink' : 'border-ink/10 text-ink/50 hover:border-violet/30 hover:text-ink'
                     }`}
                   >

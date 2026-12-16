@@ -1,5 +1,5 @@
 import { Crown, Layers, Handshake, Users } from 'lucide-react'
-import { Section, Reveal, Counter } from '../components/ui'
+import { Section, Heading, Reveal, Counter } from '../components/ui'
 
 const items = [
   [Layers, 1000, 'Projects Delivered', 'Software and digital platforms delivered across a range of industries.'],
@@ -11,9 +11,9 @@ const items = [
 export default function Stats() {
   return (
     <Section id="stats" className="bg-mist">
-      <h2 className="max-w-3xl text-2xl leading-tight sm:text-3xl lg:text-4xl">
+      <Heading className="max-w-3xl text-2xl leading-tight sm:text-3xl lg:text-4xl">
         A proven team and a decade of experience for complex technology work.
-      </h2>
+      </Heading>
       <p className="section-description mt-4 max-w-2xl text-ink/65">
         Our track record, trusted partnerships and experienced team help businesses solve technology challenges with confidence.
       </p>

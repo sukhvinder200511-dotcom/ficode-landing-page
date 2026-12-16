@@ -33,7 +33,7 @@ const groups = {
     ['Redis', 'redis/redis-original'], ['Firebase', 'firebase/firebase-original'], ['DynamoDB'], ['Oracle', 'oracle/oracle-original'], ['Cassandra', 'cassandra/cassandra-original'],
   ],
 }
-const icon = (path) => `https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/${path}.svg`
+const icon = (path) => `/images/tech/${path.replace('/', '-')}.svg`
 
 export default function Tech() {
   const [active, setActive] = useState('Frontend Development')
@@ -57,7 +57,7 @@ export default function Tech() {
         {groups[active].map(([label, path]) => (
           <li key={label} className="flex flex-col items-center gap-3 rounded-xl bg-white px-3 py-6 text-center transition hover:-translate-y-1 hover:shadow-lg hover:shadow-blue/10">
             {path
-              ? <img src={icon(path)} alt="" loading="lazy" className="size-11 object-contain" />
+              ? <img src={icon(path)} alt="" width="44" height="44" loading="lazy" className="size-11 object-contain" />
               : <span aria-hidden="true" className="grad grid size-11 place-items-center rounded-lg font-bold text-white">{label[0]}</span>}
             <span className="text-sm font-medium">{label}</span>
           </li>

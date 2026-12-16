@@ -12,7 +12,7 @@ export default function Footer() {
     <footer className="bg-ink px-5 py-16 pb-4 text-white/75">
       <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <img src={logoWhite} alt="Ficode" className="h-8" />
+          <img src={logoWhite} alt="Ficode" width="500" height="96" loading="lazy" className="h-8" />
           <p className="section-description mt-4">A UK technology partner for custom software, cloud modernisation and applied AI.</p>
           <div className="mt-5 flex gap-4">{social.map(([Icon, label, href]) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="hover:text-white"><Icon size={20} /></a>)}</div>
         </div>

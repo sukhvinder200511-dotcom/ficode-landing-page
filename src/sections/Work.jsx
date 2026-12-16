@@ -3,7 +3,15 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react'
 import { Section, Heading } from '../components/ui'
 
-const img = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=75`
+const imagePaths = {
+  '1576091160399-112ba8d25d1d': '/images/photos/clinical-imaging.webp',
+  '1460925895917-afdab827c52f': '/images/photos/revenue-platform.webp',
+  '1451187580459-43490279c0fa': '/images/photos/cloud-infrastructure.webp',
+  '1485827404703-89b55fcc595e': '/images/photos/ai-automation.webp',
+  '1486406146926-c627a92ad1ab': '/images/photos/smart-building.webp',
+  '1522071820081-009f0129c71c': '/images/photos/teamwork.webp',
+}
+const img = (id) => imagePaths[id]
 const page = (slug = '') => `https://www.ficode.com/our-work/${slug}`
 
 const work = [
@@ -25,7 +33,7 @@ const heights = ['lg:h-[66%]', 'lg:h-[72%]', 'lg:h-[78%]', 'lg:h-[85%]', 'lg:h-[
 function ProjectDetails({ project }) {
   return (
     <div className="relative flex h-full min-h-[26rem] flex-col">
-      <img src={project.image} alt={`${project.category} illustration`} draggable="false" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={project.image} alt={`${project.category} illustration`} width="1800" height="1200" loading="lazy" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/20" />
       <div className="relative flex flex-1 flex-col items-start justify-end gap-3 p-4 sm:p-6">
         <span className="rounded-full border border-white/25 bg-white/10 px-4 py-1 text-sm">{project.category}</span>
@@ -35,7 +43,7 @@ function ProjectDetails({ project }) {
           {project.tags.map((tag) => <li key={tag} className="flex items-center gap-2 text-sm font-medium"><CheckCircle2 size={18} className="shrink-0 text-white" aria-hidden="true" />{tag}</li>)}
         </ul>
         <p className="section-description w-full rounded-2xl border border-white/15 p-3 italic">{project.result}</p>
-        <a href={project.href} target="_blank" rel="noreferrer" className="grad mt-2 flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold">Explore the Case Study<ArrowRight size={18} aria-hidden="true" /></a>
+        <a href={project.href} target="_blank" rel="noreferrer" className="button-sweep button-sweep--primary grad mt-2 flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold">Explore the Case Study<ArrowRight size={18} aria-hidden="true" /></a>
       </div>
     </div>
   )
@@ -91,7 +99,7 @@ export default function Work() {
                     <ProjectDetails project={p} />
                 ) : (
                   <button onClick={() => setActive(index)} aria-label={`Open ${p.title}`} className="absolute inset-0 text-left">
-                    <img src={p.image} alt="" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
+                    <img src={p.image} alt="" width="1800" height="1200" loading="lazy" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
                     <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
                     <span className="grad absolute left-3 top-4 grid size-11 place-items-center rounded-xl font-bold">{p.badge}</span>
                     <span className="absolute bottom-5 left-3 block max-w-24">

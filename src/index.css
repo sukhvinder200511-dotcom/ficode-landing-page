@@ -12,6 +12,41 @@ h2 { font-size: 2.2em; font-weight: 700; line-height: 1.15; }
 @media (min-width: 1024px) { .industry-scroll-track { height: var(--industry-scroll-height); } }
 :focus-visible { outline: 3px solid var(--color-violet); outline-offset: 3px; }
 .grad { background-image: linear-gradient(115deg, var(--color-blue), var(--color-violet)); }
+.button-sweep, button:not(.fixed):not(.absolute):not(.button-no-sweep) {
+  isolation: isolate; overflow: hidden; --button-sweep-color: var(--color-ink);
+}
+.button-sweep:not(.fixed):not(.absolute), button:not(.fixed):not(.absolute):not(.button-no-sweep) {
+  position: relative;
+}
+.button-sweep--primary { --button-sweep-color: white; }
+.button-sweep--light { --button-sweep-color: var(--color-blue); }
+.button-sweep--blue { --button-sweep-color: var(--color-blue); }
+.button-sweep::before, button:not(.fixed):not(.absolute):not(.button-no-sweep)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--button-sweep-color, rgb(255 255 255 / 22%));
+  transform: scaleX(0); transform-origin: left; transition: transform 350ms ease; pointer-events: none;
+}
+.button-sweep:hover::before, .button-sweep:focus-visible::before, .button-sweep:active::before,
+button:not(.fixed):not(.absolute):not(.button-no-sweep):hover::before,
+button:not(.fixed):not(.absolute):not(.button-no-sweep):focus-visible::before,
+button:not(.fixed):not(.absolute):not(.button-no-sweep):active::before { transform: scaleX(1); }
+.button-sweep:hover, .button-sweep:focus-visible, .button-sweep:active,
+button:not(.fixed):not(.absolute):not(.button-no-sweep):hover,
+button:not(.fixed):not(.absolute):not(.button-no-sweep):focus-visible,
+button:not(.fixed):not(.absolute):not(.button-no-sweep):active { color: white; }
+.button-sweep:hover > *, .button-sweep:focus-visible > *, .button-sweep:active > *,
+button:not(.fixed):not(.absolute):not(.button-no-sweep):hover > *,
+button:not(.fixed):not(.absolute):not(.button-no-sweep):focus-visible > *,
+button:not(.fixed):not(.absolute):not(.button-no-sweep):active > * { color: inherit; }
+.button-sweep--primary:hover, .button-sweep--primary:focus-visible, .button-sweep--primary:active { color: var(--color-ink); }
+.button-sweep--primary:hover > *, .button-sweep--primary:focus-visible > *,
+.button-sweep--primary:active > * { color: inherit; }
+.button-sweep--blue:hover, .button-sweep--blue:focus-visible, .button-sweep--blue:active { color: white; }
+.button-sweep--blue:hover > *, .button-sweep--blue:focus-visible > *,
+.button-sweep--blue:active > * { color: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  .button-sweep::before, button:not(.fixed):not(.absolute):not(.button-no-sweep)::before { transition: none; }
+}
 .marquee { animation: slide 35s linear infinite; }
 .marquee:hover, .marquee-viewport:focus-within .marquee { animation-play-state: paused; }
 .marquee-viewport { overflow: hidden; }

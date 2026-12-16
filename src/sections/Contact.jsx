@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Building2, Mail, MapPin, Phone, Send, User } from 'lucide-react'
-import { Section } from '../components/ui'
+import { Heading, Section } from '../components/ui'
 
 const placeholders = { name: 'Enter your full name', email: 'you@company.com', phone: '+44 7000 000000', company: 'Your company name', message: 'Tell us what you want to build, your goals and timeline' }
-const photo = 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=75'
+const photo = '/images/photos/team-collaboration.webp'
 const icons = { name: User, email: Mail, phone: Phone, company: Building2 }
 const info = [
   [Phone, 'Call us', '+44 800 102 6528', 'tel:+448001026528'],
@@ -42,13 +42,13 @@ export default function Contact() {
 
   return (
     <Section id="contact" className="bg-white">
-      <div className="grid overflow-hidden rounded-[2.5rem] bg-[#f3f5ff] shadow-2xl shadow-ink/10 lg:grid-cols-[1fr_1.35fr]">
+      <div className="grid overflow-hidden rounded-[2.5rem] bg-mist shadow-2xl shadow-ink/10 lg:grid-cols-[1fr_1.35fr]">
         <div className="relative overflow-hidden bg-ink p-8 text-white sm:p-12">
-          <img src={photo} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={photo} alt="" width="1800" height="1200" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-ink/90 via-ink/80 to-ink/90" />
           <div className="grad absolute -bottom-24 -right-24 size-72 rounded-full opacity-60 blur-3xl" aria-hidden="true" />
           <div className="relative">
-            <h2>Tell us about your project</h2>
+            <Heading>Tell us about your project</Heading>
             <p className="section-description mt-4 text-white/75">Share your goals and our team will get back to you within 1 business day.</p>
             <ul className="mt-10 space-y-4">
               {info.map(([Icon, label, value, href]) => (
@@ -80,7 +80,7 @@ export default function Contact() {
               </div>
             )
           })}
-          <button type="submit" className="grad flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-semibold text-white shadow-lg shadow-blue/25 transition hover:-translate-y-0.5 sm:col-span-2">Submit<Send size={18} aria-hidden="true" /></button>
+          <button type="submit" className="button-sweep--primary grad flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-semibold text-white shadow-lg shadow-blue/25 transition hover:-translate-y-0.5 sm:col-span-2">Submit<Send size={18} aria-hidden="true" /></button>
           <p role="status" className="text-sm sm:col-span-2">{sent && 'Your email app should open with the details filled in. Press send there to finish.'}</p>
         </form>
       </div>
