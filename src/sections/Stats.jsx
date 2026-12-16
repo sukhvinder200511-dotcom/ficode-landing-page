@@ -2,24 +2,27 @@ import { Crown, Layers, Handshake, Users } from 'lucide-react'
 import { Section, Reveal, Counter } from '../components/ui'
 
 const items = [
-  [Crown, 10, 'Years of Experience', 'Over a decade of delivering software for startups and enterprises.'],
-  [Layers, 10000, 'Projects Delivered', 'Digital platforms built to solve real business challenges.'],
-  [Handshake, 200, 'Trusted Customers', 'Long-term partnerships built on clear communication and reliable delivery.'],
-  [Users, 200, 'Technology Professionals', 'Developers, solution architects and consultants working as one team.'],
+  [Layers, 1000, 'Projects Delivered', 'Software and digital platforms delivered across a range of industries.'],
+  [Handshake, 200, 'Trusted Customers', 'Organisations that have chosen Ficode to support their technology goals.'],
+  [Users, 140, 'Technology Professionals', 'Developers, architects and consultants across delivery teams.'],
+  [Crown, 10, 'Years of Experience', 'A decade of helping organisations adapt through technology.'],
 ]
 
 export default function Stats() {
   return (
     <Section id="stats" className="bg-mist">
-      <h2>
-        A decade of experience, a skilled technology team and a commitment to building solutions that create lasting value.
+      <h2 className="max-w-3xl text-2xl leading-tight sm:text-3xl lg:text-4xl">
+        A proven team and a decade of experience for complex technology work.
       </h2>
-      <ul className="mt-10 grid grid-cols-2 gap-y-8 lg:mt-12 lg:grid-cols-4 lg:divide-x lg:divide-ink/10">
+      <p className="mt-4 max-w-2xl text-base leading-7 text-ink/65">
+        Our track record, trusted partnerships and experienced team help businesses solve technology challenges with confidence.
+      </p>
+      <ul className="mt-8 grid grid-cols-2 gap-4 lg:mt-10 lg:grid-cols-4 lg:gap-5">
         {items.map(([Icon, value, label, text], i) => (
-          <li key={label} className="px-2 text-center sm:px-6">
+          <li key={label} className="rounded-2xl border border-ink/5 bg-white p-4 text-center shadow-sm sm:p-6">
             <Reveal delay={i * 0.1}>
               <span className="mx-auto grid size-14 place-items-center rounded-xl border border-blue/15 bg-blue/10 text-blue"><Icon aria-hidden="true" /></span>
-              <p className="mt-5 font-sans text-3xl font-medium sm:text-4xl"><Counter to={value} /></p>
+              <p className="mt-5 font-sans text-3xl font-bold sm:text-4xl"><Counter to={value} /></p>
               <p className="font-medium">{label}</p>
               <p className="mx-auto mt-4 max-w-40 text-sm text-ink/60 sm:max-w-52">{text}</p>
             </Reveal>

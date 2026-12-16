@@ -10,8 +10,8 @@ export default function About() {
           <p className="grad absolute -bottom-5 right-0 rounded-2xl px-5 py-3 font-semibold text-white">AWS Select Tier Partner</p>
         </Reveal>
         <Reveal delay={0.15}>
-          <Heading>Technology That Moves Businesses Forward.</Heading>
-          <p className="my-6 text-lg text-ink/70">Ficode is a UK-based, ISO 9001 and ISO 27001 certified technology company. Our developers, solution architects and consultants build bespoke software, guide digital transformation and give clear technology advice, from first idea to long-term support.</p>
+          <Heading>A technology partner from first plan to long-term progress.</Heading>
+          <p className="my-6 text-lg text-ink/70">Ficode brings software engineering, cloud expertise and practical technical guidance together for organisations building new services or improving existing systems. Our UK-based team works alongside yours to plan, deliver and evolve solutions, supported by ISO 9001 and ISO 27001 certified practices.</p>
           <Button href="#contact">Talk to our experts</Button>
         </Reveal>
       </div>

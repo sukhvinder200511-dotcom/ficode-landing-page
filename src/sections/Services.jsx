@@ -6,23 +6,24 @@ const url = (path) => `https://www.ficode.com/${path}`
 
 const groups = [
   { title: 'AI & Automation', icon: Bot, image: img('1485827404703-89b55fcc595e'), path: 'ai-development',
-    text: 'Practical AI that removes repetitive work.',
+    text: 'Apply AI and automation to reduce repetitive work and support better decisions.',
     links: [['AI Consulting', 'services/ai-consulting-development-services'], ['AI Development', 'ai-development'], ['OpenAI Development', 'technology/openai-development-services/'], ['LangChain Development', 'technology/langchain-development-services/']] },
   { title: 'Software Development', icon: Code2, image: img('1498050108023-c5249f4df085'), path: 'software-development',
-    text: 'Bespoke products built around your business.',
+    text: 'Create web, mobile and SaaS products around your users and workflows.',
     links: [['Bespoke Software', 'services/bespoke-software-development-company'], ['Web Development', 'services/web-development'], ['Mobile App Development', 'services/mobile-app-development'], ['SaaS Development', 'services/saas-development-services']] },
   { title: 'Data & Cloud Technologies', icon: CloudCog, image: img('1451187580459-43490279c0fa'), path: 'cloud-computing',
-    text: 'Secure cloud and data foundations that scale.',
+    text: 'Build secure cloud and data foundations for reliable, scalable services.',
     links: [['AWS Cloud Modernisation', 'aws'], ['Cloud Migration', 'services/cloud-migration-services'], ['Data Engineering', 'services/data-engineering-services'], ['Cloud Security', 'services/cloud-security-services']] },
   { title: 'Digital Transformation', icon: RefreshCw, image: img('1519389950473-47ba0277781c'), path: 'digital-transformation',
-    text: 'Connect and modernise the way you work.',
+    text: 'Connect systems and modernise operations in practical stages.',
     links: [['API Integration', 'api-integration'], ['System Integration', 'services/system-integration-services'], ['Application Modernisation', 'services/application-modernisation-services'], ['Solution Architecture', 'services/solution-architecture-services']] },
 ]
 
 export default function Services() {
   return (
     <Section id="services" className="bg-white">
-      <Heading className="mx-auto text-center">Services built around your challenge</Heading>
+      <Heading className="mx-auto text-center">From business challenges to working technology</Heading>
+      <p className="mx-auto mt-5 max-w-2xl text-center text-lg text-ink/70">Bring software, cloud and AI expertise together to improve existing operations or create new digital services.</p>
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
         {groups.map(({ title, icon: Icon, image, path, text, links }, i) => (
           <Reveal key={title} delay={i * 0.1}>

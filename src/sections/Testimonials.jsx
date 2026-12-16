@@ -24,7 +24,7 @@ export default function Testimonials() {
   return (
     <Section id="testimonials" className="bg-mist">
       <div className="relative flex items-end justify-between gap-4">
-        <Heading className="mx-auto text-center">What clients say</Heading>
+        <Heading className="mx-auto text-center">What clients value in a technology partner</Heading>
         <div className="hidden gap-3 sm:flex lg:hidden">
           <button type="button" onClick={() => scrollTo(active - 1)} aria-label="Previous testimonial"
             className="grid size-11 place-items-center rounded-full border border-ink/15 bg-white text-ink transition hover:border-blue hover:text-blue">

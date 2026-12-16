@@ -15,21 +15,21 @@ export const clients = [
 ].map(([name, path]) => ({ name, src: up + path }))
 
 export const services = [
-  [Bot, 'AI & Automation', 'Practical AI that removes repetitive work, with human oversight where it matters.', 'ai-development'],
-  [Code2, 'Software Development', 'Bespoke web, mobile and SaaS products built around how your business runs.', 'software-development'],
-  [RefreshCw, 'Digital Transformation', 'Modernise operations in manageable stages, keeping what already works.', 'digital-transformation'],
-  [Database, 'Data & Cloud Technologies', 'Secure data foundations that give clearer insight and room to scale.', 'cloud-computing'],
-  [Plug, 'API Integration', 'Connect your systems so data and teams move together.', 'api-integration'],
-  [CloudCog, 'AWS Cloud Modernisation', 'Migrate and modernise with an AWS Select Tier Services Partner.', 'aws'],
+  [Bot, 'AI & Automation', 'Apply AI and automation to reduce manual steps and improve day-to-day decisions.', 'ai-development'],
+  [Code2, 'Software Development', 'Bespoke web, mobile and SaaS products designed for your users and workflows.', 'software-development'],
+  [RefreshCw, 'Digital Transformation', 'Modernise existing systems in manageable stages around business priorities.', 'digital-transformation'],
+  [Database, 'Data & Cloud Technologies', 'Build secure cloud and data foundations for reliable services and useful insight.', 'cloud-computing'],
+  [Plug, 'API Integration', 'Connect platforms so information can move smoothly across your business.', 'api-integration'],
+  [CloudCog, 'AWS Cloud Modernisation', 'Evolve AWS environments for resilience, scale and efficient operations.', 'aws'],
 ].map(([icon, title, text, slug]) => ({ icon, title, text, href: `https://www.ficode.com/${slug}` }))
 
 export const strengths = [
-  [Users, 'Experienced Technology Professionals', '140+ developers, architects and consultants.'],
-  [Layers, 'Scalable Digital Solutions', 'Architecture that grows with your users.'],
-  [Heart, 'Customer-Focused Approach', 'We start with the outcome your team needs.'],
-  [ShieldCheck, 'Secure & Reliable Development', 'ISO 9001 and ISO 27001 certified.'],
-  [Repeat, 'Agile Development Process', 'Visible progress and regular feedback.'],
-  [LifeBuoy, 'Long-Term Technical Support', '24/7 support across time zones.'],
+  [Users, 'Experienced Technology Professionals', 'A multidisciplinary team of developers, architects and consultants.'],
+  [Layers, 'Scalable Digital Solutions', 'Systems designed for today, with room to grow as needs change.'],
+  [Heart, 'Customer-Focused Approach', 'Plans shaped around your users, operations and business goals.'],
+  [ShieldCheck, 'Secure & Reliable Development', 'Quality and security considered throughout delivery.'],
+  [Repeat, 'Agile Development Process', 'Regular progress reviews keep priorities and decisions visible.'],
+  [LifeBuoy, 'Long-Term Technical Support', 'Ongoing care to help your products improve after launch.'],
 ]
 
 export const tech = {
@@ -45,11 +45,11 @@ export const projects = [
 ].map(([category, text, image, slug]) => ({ category, text, image, href: `https://www.ficode.com/our-work/${slug}` }))
 
 export const steps = [
-  ['Discover & Strategise', 'Agree objectives, opportunities and a clear roadmap.'],
-  ['Design & Validate', 'Test architecture and prototypes to reduce risk early.'],
-  ['Develop & Deliver', 'Engineer, integrate and test secure software.'],
-  ['Launch & Enable', 'Deploy smoothly and prepare your team to use it.'],
-  ['Support & Evolve', 'Maintain and improve as your needs change.'],
+  ['Discover & Plan', 'Map goals, users and current technology before setting a practical delivery path.'],
+  ['Design & De-risk', 'Validate user journeys and technical choices before major build work.'],
+  ['Build & Integrate', 'Develop, connect and test the solution with regular team input.'],
+  ['Launch & Adopt', 'Release carefully and help your team get comfortable with the new tools.'],
+  ['Improve & Support', 'Maintain performance and expand capabilities as your needs change.'],
 ]
 
 export const industries = [[HeartPulse, 'Healthcare'], [Landmark, 'FinTech'], [GraduationCap, 'Education'], [Building2, 'Real Estate'], [ShoppingBag, 'Retail & Ecommerce'], [Zap, 'Utilities']]

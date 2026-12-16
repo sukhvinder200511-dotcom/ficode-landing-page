@@ -9,8 +9,8 @@ export default function Hero() {
     <section id="home" className="overflow-hidden bg-mist px-5 pb-12 pt-10 lg:pb-20 lg:pt-16">
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-          <h1 className="text-4xl font-bold leading-[1.05] sm:text-6xl">Transforming Ideas Into Intelligent Digital Solutions.</h1>
-          <p className="mt-6 max-w-xl text-lg text-ink/70">We help ambitious businesses innovate, scale and grow through intelligent software development, AI-powered solutions and modern cloud technologies.</p>
+          <h1 className="text-4xl font-bold leading-[1.05] sm:text-6xl">Build technology that moves your business forward.</h1>
+          <p className="mt-6 max-w-xl text-lg text-ink/70">Turn complex requirements into useful digital products with custom software, modern cloud platforms and carefully applied AI. Our team works with yours from planning through delivery and ongoing improvement.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="#services">Explore Our Services</Button>
             <Button href="#contact" light>Let’s Discuss Your Project</Button>

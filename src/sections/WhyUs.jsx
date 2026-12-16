@@ -9,7 +9,7 @@ const layout = ['lg:col-span-2 lg:row-span-2', 'lg:col-span-2', '', '', 'lg:col-
 export default function WhyUs() {
   return (
     <Section id="why" className="bg-mist">
-      <Heading>Why Choose Ficode?</Heading>
+      <Heading>A trusted partner for complex technology work.</Heading>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
         {strengths.map(([Icon, title, text], i) => (
           <Reveal key={title} delay={i * 0.07} className={`group relative flex min-h-56 flex-col justify-between gap-6 overflow-hidden rounded-3xl bg-ink p-7 text-white ${layout[i]}`}>

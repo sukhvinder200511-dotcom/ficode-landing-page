@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <img src={logoWhite} alt="Ficode" className="h-8" />
-          <p className="mt-4">A UK technology company building software, AI and cloud solutions.</p>
+          <p className="mt-4">A UK technology partner for custom software, cloud modernisation and applied AI.</p>
           <div className="mt-5 flex gap-4">{social.map(([Icon, label, href]) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="hover:text-white"><Icon size={20} /></a>)}</div>
         </div>
         <nav aria-label="Footer"><h3 className="mb-4 text-lg text-white">Quick links</h3>{nav.map(([l, id]) => <a key={id} href={`#${id}`} className="block py-1 hover:text-white">{l}</a>)}</nav>
@@ -38,12 +38,7 @@ export default function Footer() {
       </div>
       <div className="mx-auto mt-12 flex max-w-6xl flex-col gap-2 border-t border-white/15 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} Ficode Technologies Limited. Registered number 8762917.</p>
-        <p>
-          Designed by{' '}
-          <a href="https://sukhvinder-portfolio-eosin.vercel.app/" target="_blank" rel="noreferrer" className="font-medium text-white hover:text-blue">
-            Sukhvinder Singh
-          </a>
-        </p>
+      
       </div>
     </footer>
   )

@@ -18,7 +18,7 @@ export default function Process() {
 
   return (
     <Section id="process" className="bg-ink text-white">
-      <Heading>Our Process</Heading>
+      <Heading>A clear path from discovery to ongoing improvement.</Heading>
       <ol className="mt-12 flex flex-col gap-4 lg:h-[36rem] lg:flex-row">
         {steps.map(([title, text], i) => {
           const open = i === active

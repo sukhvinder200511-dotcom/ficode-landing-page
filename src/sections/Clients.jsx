@@ -24,10 +24,10 @@ export default function Clients() {
     <section aria-labelledby="trusted-title" className="overflow-hidden bg-white px-5 py-12 lg:py-16">
       <div className="flex items-center justify-center gap-4">
         <Laurel />
-        <h2 id="trusted-title" className="text-center">Recognised and certified.<br />Trusted by businesses.</h2>
+        <h2 id="trusted-title" className="text-center">Recognised standards.<br />Trusted partnerships.</h2>
         <Laurel flip />
       </div>
-      <p className="mx-auto mt-4 max-w-2xl text-center text-ink/65">Our partnerships and certifications reflect a commitment to secure, reliable delivery.</p>
+      <p className="mx-auto mt-4 max-w-2xl text-center text-ink/65">Our alliances, certifications and industry recognition reflect a consistent focus on secure, dependable technology delivery.</p>
 
       <div className="marquee-viewport mx-auto mt-8 max-w-6xl" role="region" aria-label="Ficode partners and certifications" tabIndex={0}>
         <div className="marquee flex w-max">
@@ -35,7 +35,7 @@ export default function Clients() {
             <ul key={copy} aria-label={copy === 0 ? 'Partners and certifications' : undefined} aria-hidden={copy === 1}
               className="flex shrink-0 gap-4 py-1 pr-4">
               {awards.map(([name, detail, path]) => (
-                <li key={name} className="flex w-52 shrink-0 flex-col items-center py-2 transition hover:-translate-y-1">
+                <li key={name} className="flex w-52 shrink-0 flex-col items-center rounded-2xl bg-white py-2 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-blue/10">
                   <img src={up + path} alt={`${name}: ${detail}`} loading="lazy" className="h-28 w-48 object-contain" />
                 </li>
               ))}
