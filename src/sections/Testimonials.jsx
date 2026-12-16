@@ -8,6 +8,10 @@ const clientLogos = {
   Orelia: 'https://www.ficode.com/wp-content/uploads/2023/09/orelia-logo.webp',
   'Econowise Group': 'https://www.ficode.com/wp-content/uploads/2026/11/econowise.webp',
 }
+const personPhotos = {
+  'Mark Coulson': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=96&h=96&q=80',
+  'Chris Lunn': 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=96&h=96&q=80',
+}
 
 export default function Testimonials() {
   const track = useRef(null)
@@ -52,6 +56,10 @@ export default function Testimonials() {
                 {clientLogos[firm] ? (
                   <span className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-white p-1.5 ring-1 ring-ink/10">
                     <img src={clientLogos[firm]} alt={`${firm} logo`} loading="lazy" className="max-h-full max-w-full object-contain" />
+                  </span>
+                ) : personPhotos[person] ? (
+                  <span className="size-12 shrink-0 overflow-hidden rounded-full ring-1 ring-ink/10">
+                    <img src={personPhotos[person]} alt="" aria-hidden="true" loading="lazy" className="size-full object-cover" />
                   </span>
                 ) : (
                   <span className="grid size-12 shrink-0 place-items-center rounded-full grad text-sm font-bold text-white" aria-hidden="true">
